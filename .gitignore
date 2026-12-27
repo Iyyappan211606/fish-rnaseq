@@ -1,0 +1,24 @@
+# Keep local inputs and generated outputs out of version control.
+/data/
+/inputs/
+/results/
+/demo-results/
+/pairwise/
+**/session.txt
+*.csv
+*.tsv
+*.gmt
+*.fastq*
+*.fq*
+*.bam
+*.bai
+*.sam
+*.cram
+*.rds
+*.RData
+.Rhistory
+.Renviron
+.Rproj.user/
+.Ruserdata
+Rplots.pdf
+.DS_Store
