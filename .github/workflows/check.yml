@@ -1,0 +1,33 @@
+name: RNA-seq checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rnaseq.R'
+      - 'tests.R'
+      - '.github/workflows/check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install R and Bioconductor dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core r-bioc-deseq2 r-cran-ggplot2
+      - name: Verify the synthetic trial and invalid inputs
+        run: Rscript --vanilla tests.R
+      - name: Exercise the command line and all three pairwise comparisons
+        run: |
+          Rscript --vanilla rnaseq.R --demo
+          Rscript --vanilla rnaseq.R demo-results/inputs/counts.csv demo-results/inputs/samples.csv --all pairwise
+          test -s pairwise/dietB_vs_dietA/genes.csv
+          test "$(wc -l < pairwise/summary.csv)" -eq 4
